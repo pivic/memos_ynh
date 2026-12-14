@@ -1,0 +1,77 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/master/schemas/manifest.v2.schema.json
+
+packaging_format = 2
+
+id = "memos"
+name = "Memos"
+description.en = "Open-source, self-hosted note-taking tool with a timeline-style feed"
+description.fr = "Outil de prise de notes libre et auto-hébergé avec un fil chronologique"
+
+version = "26.11.3~ynh1"
+
+maintainers = []
+
+[upstream]
+license = "MIT"
+website = "https://usememos.com"
+demo = "https://demo.usememos.com"
+admindoc = "https://usememos.com/docs"
+userdoc = "https://usememos.com/docs"
+code = "https://github.com/usememos/memos"
+
+[integration]
+yunohost = ">= 12.0.0"
+helpers_version = "2.1"
+architectures = ["amd64", "arm64", "armhf"]
+multi_instance = true
+
+# Memos manages its own accounts (the first account created becomes the admin)
+ldap = false
+sso = false
+
+disk = "100M"
+ram.build = "0M"
+ram.runtime = "100M"
+
+[install]
+    [install.domain]
+    # this is a generic question - ask strings are automatically handled by YunoHost's core
+    type = "domain"
+
+    [install.init_main_permission]
+    # this is a generic question - ask strings are automatically handled by YunoHost's core
+    type = "group"
+    default = "visitors"
+
+[resources]
+    [resources.sources]
+        [resources.sources.main]
+        extract = true
+        in_subdir = false
+        rename = "memos.tar.gz"
+
+        amd64.url = "https://github.com/usememos/memos/releases/download/26.11.3/memos_26.11.3_linux_amd64.tar.gz"
+        amd64.sha256 = "971f68a2ecd5ab97a42d058deec8b2e91a52eb43de7d3128b16b7b04fa5b5590"
+
+        arm64.url = "https://github.com/usememos/memos/releases/download/26.11.3/memos_26.11.3_linux_arm64.tar.gz"
+        arm64.sha256 = "96a31f7a22a30b2a1164b3242467fdc1c2f21b0342599b5337b91729a04793e1"
+
+        armhf.url = "https://github.com/usememos/memos/releases/download/26.11.3/memos_26.11.3_linux_armv7.tar.gz"
+        armhf.sha256 = "018733e446940e75c42b8deeeaabd5871a8214af2295395db086b1e591a7dcb0"
+
+        autoupdate.strategy = "latest_github_release"
+        autoupdate.asset.amd64 = "^memos_.*_linux_amd64\\.tar\\.gz$"
+        autoupdate.asset.arm64 = "^memos_.*_linux_arm64\\.tar\\.gz$"
+        autoupdate.asset.armhf = "^memos_.*_linux_armv7\\.tar\\.gz$"
+
+    [resources.system_user]
+
+    [resources.install_dir]
+
+    [resources.data_dir]
+
+    [resources.permissions]
+    main.url = "/"
+
+    [resources.ports]
+    main.default = 5230

@@ -1,0 +1,20 @@
+#!/bin/bash
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+ynh_script_progression "Stopping $app's systemd service..."
+ynh_systemctl --service="$app" --action="stop"
+
+# Memos needs to know its public URL, so the systemd unit is regenerated
+# with the new domain, and nginx is moved to the new domain.
+ynh_script_progression "Updating NGINX web server configuration..."
+ynh_config_change_url_nginx
+
+ynh_script_progression "Updating systemd configuration..."
+ynh_config_add_systemd
+
+ynh_script_progression "Starting $app's systemd service..."
+ynh_systemctl --service="$app" --action="start" --wait_until="started successfully" --log_path=systemd
+
+ynh_script_progression "Change of URL completed for $app"

@@ -1,0 +1,23 @@
+#!/bin/bash
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+ynh_script_progression "Setting up source files..."
+ynh_setup_source --dest_dir="$install_dir"
+chmod +x "$install_dir/memos"
+
+ynh_script_progression "Adding system configurations related to $app..."
+ynh_config_add_nginx
+ynh_config_add_systemd
+yunohost service add "$app" --description="Memos note-taking service" --log="/var/log/$app/$app.log"
+
+chmod -R o-rwx "$install_dir"
+chown -R "$app:www-data" "$install_dir"
+chmod 750 "$data_dir"
+chown -R "$app:$app" "$data_dir"
+
+ynh_script_progression "Starting $app's systemd service..."
+ynh_systemctl --service="$app" --action="start" --wait_until="started successfully" --log_path=systemd
+
+ynh_script_progression "Installation of $app completed"

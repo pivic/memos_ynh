@@ -1,0 +1,33 @@
+[Unit]
+Description=Memos, a self-hosted note-taking tool
+After=network.target
+
+[Service]
+Type=simple
+User=__APP__
+Group=__APP__
+WorkingDirectory=__DATA_DIR__
+Environment=MEMOS_ADDR=127.0.0.1
+Environment=MEMOS_PORT=__PORT__
+Environment=MEMOS_DATA=__DATA_DIR__
+Environment=MEMOS_DRIVER=sqlite
+Environment=MEMOS_INSTANCE_URL=https://__DOMAIN__
+# Only the local nginx reverse proxy talks to Memos
+Environment=MEMOS_TRUSTED_PROXIES=127.0.0.1
+ExecStart=__INSTALL_DIR__/memos
+Restart=on-failure
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ReadWritePaths=__DATA_DIR__
+SyslogIdentifier=__APP__
+
+[Install]
+WantedBy=multi-user.target
