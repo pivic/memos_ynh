@@ -72,6 +72,9 @@ ram.runtime = "100M"
 
     [resources.permissions]
     main.url = "/"
+    # Memos uses its own "Authorization: Bearer" header. YunoHost's SSO would
+    # otherwise overwrite it with a Basic header, which breaks login.
+    main.auth_header = false
 
     [resources.ports]
     main.default = 5230
